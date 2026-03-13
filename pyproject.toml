@@ -1,0 +1,5 @@
+[project]
+name = "ratelab"
+version = "0.1.0"
+description = "Research implementation: rate-limit-aware weighted fair scheduler"
+requires-python = ">=3.10"
