@@ -25,9 +25,19 @@ Build a scheduler that is:
 ## Quick start
 
 ```bash
-python3 -m examples.simulate
+PYTHONPATH=. python3 -m examples.simulate
 python3 -m unittest discover -s tests -v
+PYTHONPATH=. python3 benchmarks/compare.py
 ```
+
+## Benchmark snapshot
+
+Under a skewed flood workload (`vision` overproducing), benchmark comparison:
+
+- **FIFO share:** vision 83.4%, control 8.3%, logging 8.3%
+- **WeightedFair + TokenBucket share:** vision 56.2%, control 25.0%, logging 18.8%
+
+This demonstrates anti-starvation behavior and policy-driven fairness under the same global throughput cap.
 
 ## Why this is useful
 This pattern is directly applicable to:
